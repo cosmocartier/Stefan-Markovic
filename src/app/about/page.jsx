@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import CustomEase from "gsap/CustomEase";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import SplitType from "../lib/SplitType/index";
+// Remove the static import of SplitType
 import { ReactLenis } from "@studio-freight/react-lenis";
 import { cvItems } from "./cvItems";
 
@@ -25,7 +25,12 @@ const AboutPage = () => {
       "M0,0 C0.354,0 0.464,0.133 0.498,0.502 0.532,0.872 0.651,1 1,1"
     );
 
-    const applySplitType = (element) => {
+    const applySplitType = async (element) => {
+      if (typeof window === 'undefined') return; // Skip on server-side
+      
+      // Dynamically import SplitType only on client side
+      const { default: SplitType } = await import("../lib/SplitType/index");
+      
       const splitTexts = element.querySelectorAll("h1, h2, h3");
       splitTexts.forEach((text) => {
         const split = new SplitType(text, {
@@ -42,22 +47,23 @@ const AboutPage = () => {
       });
     };
 
-    if (aboutCopyRef.current) {
-      applySplitType(aboutCopyRef.current);
-      gsap.to(aboutCopyRef.current.querySelectorAll(".line-wrapper span"), {
-        y: 0,
-        stagger: 0.05,
-        delay: 1.5,
-        duration: 1.5,
-        ease: "power4.out",
+    if (aboutCopyRef.current && typeof window !== 'undefined') {
+      applySplitType(aboutCopyRef.current).then(() => {
+        gsap.to(aboutCopyRef.current.querySelectorAll(".line-wrapper span"), {
+          y: 0,
+          stagger: 0.05,
+          delay: 1.5,
+          duration: 1.5,
+          ease: "power4.out",
+        });
       });
     }
 
-    if (cvHeaderRef.current) {
+    if (cvHeaderRef.current && typeof window !== 'undefined') {
       applySplitType(cvHeaderRef.current);
     }
 
-    if (cvListRef.current) {
+    if (cvListRef.current && typeof window !== 'undefined') {
       applySplitType(cvListRef.current);
     }
 
@@ -170,7 +176,7 @@ const AboutPage = () => {
                 <h3>
                   With a strong foundation in JavaScript, React, and modern web
                   technologies, Stefan excels at turning complex ideas into
-                  interactive realities. Whether it's a sleek portfolio site, a
+                  interactive realities. Whether it&apos;s a sleek portfolio site, a
                   dynamic web app, or a mesmerizing animation, he approaches
                   each project with creativity and technical precision.
                 </h3>

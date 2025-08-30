@@ -36,11 +36,11 @@ export const cvItems = [
     year: "2021 - Present",
   },
   {
-    name: "Published Author: 'Mastering Full Stack Development' by Tech Publishing House",
+    name: "Published Author: &apos;Mastering Full Stack Development&apos; by Tech Publishing House",
     year: "2023",
   },
   {
-    name: "Co-founder and CTO of EdTech startup 'LearnLoop' - Developed MVP and secured seed funding",
+    name: "Co-founder and CTO of EdTech startup &apos;LearnLoop&apos; - Developed MVP and secured seed funding",
     year: "2021 - 2022",
   },
 ];

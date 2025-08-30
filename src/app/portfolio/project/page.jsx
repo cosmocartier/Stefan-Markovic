@@ -7,7 +7,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ReactLenis } from "@studio-freight/react-lenis";
-import SplitType from "../../lib/SplitType/index";
+// Remove the static import of SplitType
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -65,7 +65,12 @@ const Page = () => {
         );
       });
 
-      copyH3Refs.current.forEach((h3) => {
+      copyH3Refs.current.forEach(async (h3) => {
+        if (typeof window === 'undefined') return; // Skip on server-side
+        
+        // Dynamically import SplitType only on client side
+        const { default: SplitType } = await import("../../lib/SplitType/index");
+        
         const split = new SplitType(h3, { types: "lines" });
 
         split.lines.forEach((line) => {
